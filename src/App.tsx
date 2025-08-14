@@ -1,26 +1,34 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import { Box, Button, ButtonGroup, Typography } from "@mui/material";
+import SmallForm from "./pages/SmallForm";
+import FeedbackForm from "./pages/Feedback";
 
-function App() {
+const Navigation = () => {
+  const navigate = useNavigate();
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Box sx={{ mb: 4 }}>
+      <Typography variant="h5" sx={{ mb: 2 }}>
+        Formular-Auswahl
+      </Typography>
+      <ButtonGroup>
+        <Button onClick={() => navigate("/kontakt")}>Kontakt</Button>
+        <Button onClick={() => navigate("/feedback")}>Feedback</Button>
+      </ButtonGroup>
+    </Box>
+  );
+};
+export default function App() {
+  return (
+    <Router>
+      <Box sx={{ p: 3 }}>
+        <Navigation />
+        <Routes>
+          <Route path="/kontakt" element={<SmallForm />} />
+          <Route path="/feedback" element={<FeedbackForm />} />
+          <Route path="*" element={<Typography>Playwright Workshop 08.2025</Typography>} />
+        </Routes>
+      </Box>
+    </Router>
   );
 }
-
-export default App;
